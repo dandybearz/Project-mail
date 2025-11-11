@@ -1,0 +1,2 @@
+> & C:/Users/dandy/Desktop/Project-mail/.venv/Scripts/Activate.ps1
+ python app.py 

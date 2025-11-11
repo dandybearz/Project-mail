@@ -1,0 +1,166 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* 회원가입 폼 컨테이너 */
+.join-container {
+    width: 100%;
+    max-width: 860px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex; 
+}
+
+/* 왼쪽 설명 패널 */
+.left-panel {
+    flex: 1; 
+    padding: 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* 오른쪽 폼 패널 */
+.right-panel {
+    flex: 1; 
+    padding: 40px;
+}
+
+
+/* 폼 헤더 */
+.form-header {
+    text-align: left; 
+}
+
+.logo-icon {
+    width: 32px;
+    height: auto;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.form-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    margin-left: 20px
+}
+
+.form-header p {
+    font-size: 16px;
+    color: #5f6368;
+    line-height: 1.6;
+    margin-left: 20px;
+}
+
+/* 폼 그룹 및 인풋 스타일 */
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #3c4043;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 16px; 
+    font-size: 16px;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.form-group input::placeholder {
+    color: #80868b;
+}
+
+/* 폼 하단 (링크 및 버튼) */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-link {
+    font-size: 14px;
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.submit-btn {
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #1669c8;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        background-color: #ffffff;
+    }
+    .join-container {
+        flex-direction: column; 
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .left-panel, .right-panel {
+        padding: 30px 20px;
+    }
+
+/* 모바일에서는 다시 가운데 정렬 */
+    .form-header {
+        text-align: center; 
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+

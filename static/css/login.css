@@ -1,0 +1,123 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* 로그인 폼 컨테이너 */
+.login-container {
+    width: 100%;
+    max-width: 860px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+}
+
+/* 왼쪽 설명 패널 */
+.left-panel {
+    flex: 1;
+    padding: 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.logo-icon {
+    width: 32px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.left-panel h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.left-panel p {
+    font-size: 16px;
+    color: #5f6368;
+    line-height: 1.6;
+}
+
+/* 오른쪽 패널 (구글 로그인 버튼용) */
+.right-panel {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+}
+
+.google-login-wrapper {
+    text-align: center;
+}
+
+.google-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background-color: #fff;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #3c4043;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.google-login-btn:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.google-login-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.login-notice {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #5f6368;
+}
+
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        background-color: #ffffff;
+    }
+    .login-container {
+        flex-direction: column;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .left-panel, .right-panel {
+        padding: 40px 20px;
+    }
+    .left-panel {
+        text-align: center;
+    }
+}
+

@@ -1,0 +1,467 @@
+/* 기본 스타일 및 폰트 */
+:root {
+    --primary-color: #1967d2;
+    --border-color: #e0e0e0;
+    --background-light: #f8f9fa;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --active-bg: #e8f0fe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-primary);
+    background-color: #fff;
+    overflow: hidden; 
+}
+
+/* 전체 레이아웃 */
+.main-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* 사이드바 */
+.sidebar {
+    width: 280px;
+    background-color: var(--background-light);
+    padding: 16px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0 24px 8px;
+}
+
+.sidebar-header .logo-icon {
+    width: 32px;
+}
+
+.sidebar-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* 메인 액션 버튼 (메일 분류) */
+.btn-main-action {
+    background-color: #c2e7ff;
+    border: none;
+    border-radius: 18px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+    width: 100%;
+}
+
+.btn-main-action:hover {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 보조 액션 버튼 (메일 가져오기) */
+.btn-secondary-action {
+    background-color: #e8eaed; 
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 18px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 12px; 
+    transition: background-color 0.2s;
+    width: 100%; 
+}
+
+.btn-secondary-action:hover {
+    background-color: #dadce0; /* 호버 시 약간 진하게 */
+}
+
+/* 비활성화된 버튼 스타일 */
+.btn-main-action:disabled,
+.btn-secondary-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+.category-nav {
+    overflow-y: auto; /* 카테고리 많아지면 스크롤 */
+    margin-top: 8px; /* 버튼과의 간격 */
+}
+.category-nav ul {
+    list-style: none;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-secondary);
+    user-select: none;
+}
+
+.category-item:hover {
+    background-color: #f1f3f4;
+}
+
+.category-item.active {
+    background-color: var(--active-bg);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.category-item .material-symbols-outlined {
+    font-size: 22px;
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    overflow: hidden; /* 내부 스크롤을 위해 */
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+    height: 65px;
+}
+
+.search-bar {
+    width: 100%;
+    max-width: 600px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--background-light);
+    font-size: 16px;
+}
+
+.search-bar:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    color: var(--text-secondary);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:hover {
+    background-color: #f1f3f4;
+}
+
+.user-profile {
+    position: relative;
+}
+
+.user-profile > img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    object-fit: cover; 
+}
+
+/* 프로필 팝업 */
+.profile-popup {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 250px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    text-align: center;
+    z-index: 10;
+}
+.profile-popup.show {
+    display: block;
+}
+.profile-popup p {
+    font-weight: 500;
+    margin-bottom: 16px;
+    word-break: break-all; /* 긴 이메일 주소 줄바꿈 */
+}
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 15px;
+}
+.logout-btn:hover {
+    background-color: #f1f3f4;
+}
+.logout-btn a { /* 링크 스타일 제거 */
+    color: inherit;
+    text-decoration: none;
+    display: block; /* 버튼 전체 클릭 영역 */
+}
+
+/* 컨텐츠 뷰 (대시보드/메일 목록) */
+.content-view {
+    display: none; /* 기본적으로 숨김 */
+    padding: 24px;
+    overflow-y: auto; /* 내용 길면 스크롤 */
+    /* 헤더 높이만큼 제외한 나머지 영역 차지 */
+    height: calc(100vh - 65px);
+}
+
+.content-view.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 대시보드  */
+#dashboard-view.active {
+    display: block;
+}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+/* 도넛 차트 스타일 */
+.stat-card{background-color:var(--background-light);border-radius:12px;padding:20px;text-align:center}.stat-card h3{font-size:16px;font-weight:500;margin-bottom:16px}.donut-chart{--percentage:0%;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--primary-color) 0% var(--percentage),#e0e0e0 var(--percentage) 100%);margin:0 auto;display:flex;justify-content:center;align-items:center;position:relative}.donut-chart::before{content:'';position:absolute;width:80px;height:80px;background:var(--background-light);border-radius:50%}.chart-center-text{z-index:1;font-size:24px;font-weight:700;color:var(--primary-color)}
+
+
+/* 이메일 목록 */
+.email-actions {
+    display: none; /* 기본 숨김 */
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+    flex-shrink: 0; /* 높이 고정 */
+}
+.email-actions.show {
+    display: flex;
+}
+
+.select-all-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    user-select: none; /* 클릭 시 텍스트 선택 방지 */
+}
+
+.select-all-container:hover {
+    background-color: #f1f3f4;
+}
+
+#select-all-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    padding: 8px;
+    border-radius: 4px;
+}
+.action-btn:hover {
+    background-color: #f1f3f4;
+}
+
+#email-list-title {
+    margin-bottom: 10px;
+    font-size: 20px;
+    flex-shrink: 0; /* 높이 고정 */
+}
+
+.email-list {
+    list-style: none;
+    overflow-y: auto; /* 메일 많아지면 스크롤 */
+    height: 100%; /* 남은 공간 모두 차지 */
+}
+
+.email-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.email-item:hover {
+    background-color: #f1f3f4;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.email-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0; /* 체크박스 크기 고정 */
+}
+
+.email-sender {
+    width: 180px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0; /* 너비 고정 */
+}
+
+.email-subject {
+    flex: 1; /* 남은 공간 차지 */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 100px; /* 너무 줄어들지 않도록 최소 너비 */
+}
+
+.email-date {
+    width: 100px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-secondary);
+    flex-shrink: 0; /* 너비 고정 */
+}
+
+/* 로딩 및 오류 메시지 */
+.loading-text, .error-text {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px 20px;
+    font-size: 16px;
+}
+.error-text {
+    color: #d93025; /* 오류는 빨간색으로 */
+}
+
+/* --- 이메일 상세 보기 모달 스타일 --- */
+.modal-overlay {
+    display: none; /* 기본 숨김 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* 반투명 배경 */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* 다른 요소 위에 표시 */
+}
+.modal-overlay.show {
+    display: flex; /* 보이기 */
+}
+.modal-content {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    width: 90%;
+    max-width: 800px; /* 모달 최대 너비 */
+    max-height: 90vh; /* 모달 최대 높이 */
+    display: flex;
+    flex-direction: column;
+    position: relative; /* 닫기 버튼 위치 기준 */
+}
+.modal-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px;
+    line-height: 1;
+    display: flex; /* 아이콘 중앙 */
+    align-items: center;
+    justify-content: center;
+}
+.modal-close-btn:hover {
+    color: var(--text-primary);
+}
+.modal-content h3 { /* 이메일 제목 */
+    margin: 0;
+    margin-bottom: 8px;
+    font-size: 20px; /* 약간 줄임 */
+    font-weight: 500;
+    padding-right: 40px; /* 닫기 버튼 공간 확보 */
+}
+.modal-meta { /* 보낸사람, 날짜 */
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+.modal-content hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+.modal-body-content { /* 이메일 본문 영역 */
+    overflow-y: auto; /* 내용 길면 스크롤 */
+    line-height: 1.7;
+    white-space: pre-wrap; /* 줄바꿈 및 공백 유지 */
+    word-wrap: break-word; /* 긴 단어 줄바꿈 */
+    font-size: 15px;
+    color: #3c4043;
+    flex-grow: 1; /* 남은 공간 모두 차지 */
+}
+/* -------------------------------------- */
+

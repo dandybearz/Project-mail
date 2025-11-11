@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지메일 분류기 - 스마트한 이메일 관리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lobby.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- 헤더 및 네비게이션 -->
+        <header class="main-header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/gmail.svg') }}" alt="지메일 분류기 로고" class="logo-icon">
+                <span class="logo-text">메일 분류기</span>
+            </div>
+            <nav class="main-nav">
+                <a href="{{ url_for('login_page') }}" class="nav-link">로그인</a>
+                <a href="{{ url_for('join') }}" class="nav-button">계정 만들기</a>
+            </nav>
+            <button class="mobile-menu-button">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </header>
+
+        <!-- 메인 콘텐츠 (Hero 섹션) -->
+        <main class="hero-section">
+            <div class="hero-text-area">
+                <h1>지능형 이메일 분류로<br>당신의 시간을 아끼세요</h1>
+                <p>
+                    개인 사업자와 스타트업을 위한 자동 이메일 분류 서비스입니다. <br>중요한 업무에 집중하고 이메일 정리는 저희에게 맡기세요.
+                </p>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('join') }}" class="btn btn-primary">무료로 시작하기</a>
+                    <a href="{{ url_for('login_page') }}" class="btn btn-secondary">로그인</a>
+                </div>
+            </div>
+            <div class="hero-image-area">
+                <img src="{{ url_for('static', filename='img/lobyimg.png') }}" 
+                     alt="AI 이메일 분류 기능 예시 이미지">
+            </div>
+        </main>
+        
+        <!-- 하단 추가 정보 섹션 -->
+        <section class="info-section">
+            <h2>AI가 대신 정리해주는 이메일</h2>
+            <p>Gmail Classifier가 당신의 받은 편지함을 똑똑하게 관리합니다.</p>
+        </section>
+
+    </div>
+    <script src="{{ url_for('static', filename='js/lobby.js') }}"></script>
+
+</body>
+</html>
+
